@@ -1,0 +1,44 @@
+{
+  "name": "colbyte",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "next build && node scripts/standalone.mjs && npm run gateway:bundle",
+    "gateway:bundle": "esbuild gateway/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/gateway.mjs --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --log-level=warning",
+    "start": "node dist/gateway.mjs",
+    "start:deploy": "COLBYTE_LOCAL_DEPLOY=1 node dist/gateway.mjs",
+    "lint": "eslint src gateway scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-timeout=60000 \"gateway/*.test.ts\"",
+    "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs",
+    "node:sums": "node scripts/node-sums.mjs --check",
+    "test:e2e": "node testing/e2e.ts"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "viem": "2.58.15",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8",
+    "esbuild": "^0.25.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "sharp": "$sharp"
+  }
+}
