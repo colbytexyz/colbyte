@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-*
+dist
+.env*
+*.tsbuildinfo
+next-env.d.ts
+contracts/lib
+contracts/out
+contracts/cache
+.DS_Store
+*.gguf
