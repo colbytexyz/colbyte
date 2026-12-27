@@ -8,7 +8,7 @@ Many machines. One AI network.
 
 - **What runs today.** The gateway, the node app, the website and the contract, on our own computers: three nodes at once with a tiny test model on the processor, and the contract on a local copy of Robinhood Chain with the real USDG.
 - **What does not run yet.** No machine is rented, so the public network is empty and the site says so. Nothing was tested on a graphics card, and the real model has not answered a request on one.
-- **The contract is not deployed.** `ColbyteBalance` is written and tested. Deposits start closed and stay so until the machines run and a full round with a team wallet has worked.
+- **The contract is deployed, and deposits are closed.** `ColbyteBalance` is on Robinhood Chain and holds nothing. Deposits stay closed until the machines run and a full round with a team wallet has worked.
 - **Who runs the machines.** The first three will be rented and run by the COLBYTE Team. Computers of other people, payouts to them, a check of the model that really runs and a provider score are planned and not built. The gateway is one server; if it stops, no key works.
 - **Who can read a prompt.** The gateway and the machine that answers, while they work on it. Our programs write no prompt and no answer to a log or a database, but whoever controls a machine could look. Send no secrets.
 - **What the operator key can do.** It sits on the gateway and can charge up to the total a user signed for a key, only to one named payee. It cannot stop a withdrawal.
@@ -64,11 +64,11 @@ COLBYTE_E2E_DATA=/path/to/a/folder npm run test:e2e
 - `npm run typecheck` and `npm run lint`: no findings. `npm test`: 107 pass, 0 fail; 63 of them repeat attacks on the gateway. `npm run build`: passes.
 - `forge test`: 30 unit and fuzz tests, 2 invariant tests, and 2 fork tests with the real USDG pass. `bash contracts/test/mutations.sh` plants eight bugs one after another: six were found by the invariants, two by the unit tests.
 - `npm run test:e2e`: 14 of 14 steps with three real nodes and the tiny model. One node was killed under load: 214 requests, all answered. In earlier runs one was cut in the middle of its answer; that is not repeated and not charged. Started again, the node ended its old engine first. A frozen node was passed over before the first word. A request over the budget got a 402. The signed budget was settled on the local copy of the chain, and the rest was withdrawn. The run is recorded in `public/proof/e2e-run.json`, with the machine, the time of each step and the sum of every source file.
-- In Chrome, on the production build: deployment through `/deploy`, deposit, a signed key, a paid answer, stopping the key, withdrawal, the free chat, the status page, and 26 pages at 8 widths in both colour themes. The browser scripts are not part of this repository.
+- In Chrome, on the production build: deployment from a wallet, deposit, a signed key, a paid answer, stopping the key, withdrawal, the free chat, the status page, and 26 pages at 8 widths in both colour themes. The browser scripts are not part of this repository.
 
 The folder that goes into the container image was started outside the project and answered; the image itself was not built.
 
-Not run: any graphics card, the real model, a rented machine, the container image, a real store, real wallet extensions, the contract on the real chain, many users at once.
+Not run: any graphics card, the real model, a rented machine, the container image, a real store, real wallet extensions, a deposit, settlement or withdrawal on the real chain, many users at once.
 
 ## Look at the site
 
@@ -92,14 +92,14 @@ COLBYTE_MODEL=tiny COLBYTE_CPU=1 COLBYTE_GATEWAY=ws://127.0.0.1:7760/node COLBYT
 
 | Contract | Address | Explorer |
 |---|---|---|
-| `ColbyteBalance` | not deployed yet | - |
+| `ColbyteBalance` | `0x9cadec1e7762732730880770393dd6b2b57bd1d7` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x9cadec1e7762732730880770393dd6b2b57bd1d7) |
 
 A user deposits USDG, at most 25 per wallet and 1,000 in all. For every API key the user signs a total, an end date, the operator and the payee. The signature must come from the wallet's own key: a contract wallet, such as a multisig, can deposit and leave but cannot sign a budget. Settling names the new total of a key, so repeating it charges nothing twice, and it can never pass the signed total. A user can cancel a key in the contract, after which it can be charged for one more hour, and can leave with the rest after a waiting time of one hour. The owner opens and closes deposits and names operator and payee; a budget signed for the old pair stops working then. There is no upgrade, no fee and no way for the owner to move a balance or stop a withdrawal. The issuer of USDG can freeze addresses and pause the token.
 
 ## Verify a deployment
 
 ```
-npm run verify-deployment -- --balance 0x… --tx 0x…
+npm run verify-deployment -- --balance 0x9cadec1e7762732730880770393dd6b2b57bd1d7 --tx 0x1cb44693db166bf4a8620a9223ba47a1509af1a94267d70b9121326e1c174d63
 ```
 
 It compares the creation transaction and the code on Robinhood Chain with the build in this repository and prints PASS or FAIL for each point.
@@ -143,7 +143,7 @@ $COLBYTE is the COLBYTE token on Robinhood Chain. It is not launched and has no 
 | `STORE_KEY_PREFIX` | Shares one store between sites. Optional. | text |
 
 3. On each machine: `COLBYTE_NODE_TOKEN=… COLBYTE_GATEWAY=wss://your.domain/node COLBYTE_SITE=https://your.domain bash start-node.sh`. It needs Linux, an NVIDIA card with 12 GB, and 30 GB of disk. No open port.
-4. Run `npm run start:deploy` on your own computer and open `http://localhost:7760/deploy` to deploy the contract with your wallet. That switch listens on this computer only; without it the page is a 404 everywhere. Put address, block and transaction into `src/config/contracts.ts` and run `npm run verify-deployment`.
+4. Deploy the contract with Foundry, from `contracts/` after `bash setup.sh`: `forge create src/ColbyteBalance.sol:ColbyteBalance --rpc-url <RPC URL> --interactive --broadcast --constructor-args <USDG> <owner> <operator> <payee>`. It asks for the key without showing it. The operator must be a wallet of its own. Put address, block and transaction into `src/config/contracts.ts` and run `npm run verify-deployment`.
 5. Look at `/api/health`. It lists which parts are configured, never a secret.
 
 ## Contributing

@@ -81,7 +81,7 @@ export function Keys() {
     return (
       <div className="callout warn" data-testid="keys-off">
         <b>{n === null ? "Reading the gateway" : "Paid keys are not open yet"}</b>
-        <p>The contract is written and tested but not deployed. Until its address stands on the evidence page, nobody can pay in, and any address that somebody sends you is not ours. The free chat needs none of this.</p>
+        <p>No contract address is set on this site, so nobody can pay in. Any address that somebody sends you is not ours. The free chat needs none of this.</p>
       </div>
     );
   if (!address)

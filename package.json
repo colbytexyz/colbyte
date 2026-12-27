@@ -11,7 +11,6 @@
     "build": "next build && node scripts/standalone.mjs && npm run gateway:bundle",
     "gateway:bundle": "esbuild gateway/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/gateway.mjs --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --log-level=warning",
     "start": "node dist/gateway.mjs",
-    "start:deploy": "COLBYTE_LOCAL_DEPLOY=1 node dist/gateway.mjs",
     "lint": "eslint src gateway scripts",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-timeout=60000 \"gateway/*.test.ts\"",
