@@ -1,0 +1,110 @@
+{
+ "label": "Recorded run on one computer with a tiny test model. Not live.",
+ "date": "2026-12-27T07:12:41.784Z",
+ "seconds": 98,
+ "machine": {
+  "cpu": "Apple M4",
+  "system": "macOS (darwin 27.2.0, arm64)",
+  "memoryGB": 16,
+  "node": "25.8.2",
+  "graphicsCard": "not used"
+ },
+ "engine": "llama.cpp b13368",
+ "model": {
+  "name": "SmolLM2-135M-Instruct Q8_0",
+  "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83",
+  "note": "135 million parameters, only for this test. The network is built for another, larger model."
+ },
+ "chain": "a local copy of Robinhood Chain made with anvil; no transaction was sent to the real chain",
+ "killedUnderLoad": {
+  "requests": 214,
+  "notAnswered": 0
+ },
+ "passed": 14,
+ "steps": [
+  {
+   "at": 63,
+   "text": "fork runs, ColbyteBalance deployed, deposits opened by the owner, test wallet holds 30 USDG of the real contract"
+  },
+  {
+   "at": 63,
+   "text": "no machine yet: the list is empty"
+  },
+  {
+   "at": 65,
+   "text": "three machines online, each measured with a real request (machine-a first word 15 ms, machine-b first word 37 ms, machine-c first word 33 ms)"
+  },
+  {
+   "at": 89,
+   "text": "20 USDG deposited; a key with a signed budget of 0.06 USDG is accepted by the contract and the gateway"
+  },
+  {
+   "at": 90,
+   "text": "12 paid answers from all three machines; the key was billed exactly the reported tokens (0.00008760 USDG)"
+  },
+  {
+   "at": 90,
+   "text": "streaming answer in the OpenAI form"
+  },
+  {
+   "at": 93,
+   "text": "one machine killed under load: 214 requests, 0 not answered, the other two went on"
+  },
+  {
+   "at": 95,
+   "text": "a frozen machine was asked first; the request moved to another machine before the first word"
+  },
+  {
+   "at": 96,
+   "text": "the killed machine was started again, ended its old engine, and came back by itself"
+  },
+  {
+   "at": 96,
+   "text": "a request that could pass the budget is refused with 402 before any machine sees it"
+  },
+  {
+   "at": 97,
+   "text": "the gateway settled 0.0555 USDG on chain with the signed budget, a second round charged nothing, the payee collected it"
+  },
+  {
+   "at": 97,
+   "text": "the operator itself cannot settle one unit more than the signed budget"
+  },
+  {
+   "at": 97,
+   "text": "budget raised; withdrawal asked, keys paused, refused before the hour, then every remaining unit came back"
+  },
+  {
+   "at": 98,
+   "text": "a free try works; the test phrase, the key and the machine tokens are in no log and not in the store"
+  }
+ ],
+ "sampleAnswer": {
+  "prompt": "Name three rivers.",
+  "text": "The three rivers I mentioned earlier are the Nile, the Ganges, and the Brahmaputra. They are all major rivers in India, and they flow through the country, providing a significant part",
+  "machine": "machine-c",
+  "usage": {
+   "prompt_tokens": 24,
+   "completion_tokens": 40,
+   "total_tokens": 64
+  }
+ },
+ "sources": {
+  "gateway/app.ts": "9f1adf493f49a8ba7bb37317eaac16b968d46a87c2e2840b905c34c9af67272d",
+  "gateway/chain.ts": "683db1f3bf104bfc1586013094f2c64c24e31f130c7bc82cd1cca4d1fde99fc0",
+  "gateway/ip.ts": "148c33484da1703f46e9792aa6147c1237c22f1f11a15bfc8f68ff928de397e7",
+  "gateway/ledger.ts": "fe7538835d91c37e46ca6b0b6ef558bd01949e42129c5621b0101799233091d2",
+  "gateway/main.ts": "89b959a467fa4c7d83cdbfb210b1950c154c6d6dd5d2da7651632acdc9bb31c9",
+  "gateway/nodes.ts": "04451ab8e86a042d0aa1a7e6d07f1537f76235a4f0aab1d356d5411067ced5c8",
+  "gateway/relay.ts": "c71aff3928408b247baea9d16dfafdbd6e06be2d8a0f812fb72e8eb24a556681",
+  "gateway/request.ts": "e50c9f7b9e09d3b1fb8474554f3d8f5fd5fe75b6868c44a284156ea47c51c3a6",
+  "gateway/settle.ts": "30857c45491f171e6aa9ff70f7b2a48e40ea8d14e19e9382713c599a7ff16066",
+  "gateway/sign.ts": "f0c871200fc297be38ff3f314e0619447817cb48535060faf40327dd9f361b77",
+  "gateway/store.ts": "914102b7e75976a5c03e803b73ffd1c8d396028e7a7e39ad1a383a89500a2a3c",
+  "public/node/colbyte-node.mjs": "82a5715bd9e7873ec9fb2e47ad2569bff68383759235137b743d566af527a369",
+  "src/config/network.ts": "c95c93647dfacb39e35593eb61d2f0b3150eb202c477a888bfb2cd21e0375668",
+  "contracts/src/ColbyteBalance.sol": "dd291f756c42c3117cb7c35e073da2f09cc13c20962f26393d1e64e750262ab7",
+  "testing/e2e.ts": "6be1256ce42c097ca81213353756010af1f6586020e3f80641ba11989f6642dd"
+ },
+ "repeat": "COLBYTE_E2E_DATA=/path/to/a/folder npm run test:e2e"
+}
