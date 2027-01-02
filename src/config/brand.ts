@@ -2,7 +2,7 @@
 // To publish the token contract address, replace CA below. Anything that is not 0x + 40 hex reads as "not launched yet".
 
 /** Contract address of $COLBYTE on Robinhood Chain. */
-const CA: string = "TBA";
+const CA: string = "0x5e15f2223359e0cb919df54a428ad5a2c161cf7d";
 /** True once the domain serves this site. While false, pages carry noindex. */
 export const DOMAIN_LIVE: boolean = false;
 /** True once three machines answer on the public gateway. Until then the pages speak of the machines as planned. */

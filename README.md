@@ -12,7 +12,7 @@ Many machines. One AI network.
 - **Who runs the machines.** The first three will be rented and run by the COLBYTE Team. Computers of other people, payouts to them, a check of the model that really runs and a provider score are planned and not built. The gateway is one server; if it stops, no key works.
 - **Who can read a prompt.** The gateway and the machine that answers, while they work on it. Our programs write no prompt and no answer to a log or a database, but whoever controls a machine could look. Send no secrets.
 - **What the operator key can do.** It sits on the gateway and can charge up to the total a user signed for a key, only to one named payee. It cannot stop a withdrawal.
-- **What nothing here claims.** Answers can be wrong. Token counts come from our machines and are not proven. Nobody outside the team has reviewed the code. $COLBYTE is not launched, nothing here needs it, and it has no promised value.
+- **What nothing here claims.** Answers can be wrong. Token counts come from our machines and are not proven. Nobody outside the team has reviewed the code. Nothing here needs $COLBYTE, and it has no promised value.
 - **Independence.** COLBYTE is an independent project and is not connected to any other AI network.
 
 ## Layout
@@ -126,7 +126,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$COLBYTE is the COLBYTE token on Robinhood Chain. It is not launched and has no address; https://colbyte.xyz/token will show the only one. It has no promised value. Paying with it, a provider deposit and a vote on the model are a Concept, not built.
+$COLBYTE is the COLBYTE token on Robinhood Chain. Its only contract address is `0x5e15f2223359e0cb919df54a428ad5a2c161cf7d`, and it is also on https://colbyte.xyz/token. It has no promised value. Paying with it, a provider deposit and a vote on the model are a Concept, not built.
 
 ## Deploy your own
 
